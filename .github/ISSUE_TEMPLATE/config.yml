@@ -1,0 +1,12 @@
+# GarudaScope - video encoding complexity analysis
+# Copyright (C) 2026 RudraStream
+# Contact: Vijayakumar Balakrishnan <vijayakumar@rudrastream.com>
+# SPDX-License-Identifier: GPL-3.0-only OR LicenseRef-RudraStream-Commercial
+blank_issues_enabled: false
+contact_links:
+  - name: Security problem
+    url: https://github.com/rudrastream/GarudaScope/security/advisories/new
+    about: Report vulnerabilities privately, not in an issue.
+  - name: Commercial licence
+    url: https://rudrastream.com
+    about: For use outside the GPLv3, contact RudraStream.

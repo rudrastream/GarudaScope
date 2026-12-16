@@ -1,0 +1,13 @@
+# GarudaScope - video encoding complexity analysis
+# Copyright (C) 2026 RudraStream
+# Contact: Vijayakumar Balakrishnan <vijayakumar@rudrastream.com>
+# SPDX-License-Identifier: GPL-3.0-only OR LicenseRef-RudraStream-Commercial
+name: Ubuntu
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  ci:
+    uses: ./.github/workflows/ci.yml
+    with:
+      runners: '["ubuntu-latest", "ubuntu-24.04-arm"]'

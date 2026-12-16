@@ -1,0 +1,26 @@
+# GarudaScope - video encoding complexity analysis
+# Copyright (C) 2026 RudraStream
+# Contact: Vijayakumar Balakrishnan <vijayakumar@rudrastream.com>
+# SPDX-License-Identifier: GPL-3.0-only OR LicenseRef-RudraStream-Commercial
+# Builds and tests everything. Called by one file for each system, so that each has a badge of its own.
+name: Build and test
+on:
+  workflow_call:
+    inputs:
+      runners: { type: string, required: true }
+      libraries: { type: string, default: '["-DBUILD_SHARED_LIBS=OFF", "-DBUILD_SHARED_LIBS=ON", "-DGSCOPE_BUILD_BOTH=ON"]' }
+permissions:
+  contents: read
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: ${{ fromJSON(inputs.runners) }}
+        library: ${{ fromJSON(inputs.libraries) }}
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v5
+      - run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release ${{ matrix.library }} "${{ matrix.os == 'macos-latest' && '-DCMAKE_OSX_ARCHITECTURES=arm64;x86_64' || '-DGSCOPE_BUILD_TESTS=ON' }}"
+      - run: cmake --build build --config Release --parallel
+      - run: ctest --test-dir build -C Release --output-on-failure

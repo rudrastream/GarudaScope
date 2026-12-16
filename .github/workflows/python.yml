@@ -1,0 +1,39 @@
+# GarudaScope - video encoding complexity analysis
+# Copyright (C) 2026 RudraStream
+# Contact: Vijayakumar Balakrishnan <vijayakumar@rudrastream.com>
+# SPDX-License-Identifier: GPL-3.0-only OR LicenseRef-RudraStream-Commercial
+# Builds and tests the Python packages. The files are attached to the run; nothing is published.
+name: Python
+on:
+  push:
+    tags: ["v*"]
+  pull_request:
+    paths: ["python/**", "pyproject.toml", "CMakeLists.txt", "src/**", "include/**", ".github/workflows/python.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  wheels:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, ubuntu-24.04-arm, windows-latest, windows-11-arm, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pypa/cibuildwheel@v4.4.0
+        env:
+          MACOSX_DEPLOYMENT_TARGET: "11.0"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: wheel-${{ matrix.os }}
+          path: wheelhouse/*.whl
+  source:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: pipx run build --sdist
+      - uses: actions/upload-artifact@v7
+        with:
+          name: source
+          path: dist/*.tar.gz

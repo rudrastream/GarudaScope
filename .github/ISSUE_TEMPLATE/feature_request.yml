@@ -1,0 +1,26 @@
+# GarudaScope - video encoding complexity analysis
+# Copyright (C) 2026 RudraStream
+# Contact: Vijayakumar Balakrishnan <vijayakumar@rudrastream.com>
+# SPDX-License-Identifier: GPL-3.0-only OR LicenseRef-RudraStream-Commercial
+name: Feature request
+description: Suggest a new feature or a change
+labels: [enhancement]
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: What you want to do
+      description: The task behind the request, for example the encoder or service you work on.
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: Your idea
+      description: How GarudaScope could help, and what you do instead today.
+  - type: checkboxes
+    id: contribute
+    attributes:
+      label: Contributing
+      options:
+        - label: I would like to implement this myself (see CONTRIBUTING.md about the contributor agreement).

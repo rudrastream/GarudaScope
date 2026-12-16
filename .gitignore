@@ -1,0 +1,8 @@
+/build*/
+/out/
+/.vs/
+/CMakeUserPresets.json
+/dist/
+/wheelhouse/
+__pycache__/
+.pytest_cache/

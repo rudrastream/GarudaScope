@@ -1,0 +1,83 @@
+# GarudaScope - video encoding complexity analysis
+# Copyright (C) 2026 RudraStream
+# Contact: Vijayakumar Balakrishnan <vijayakumar@rudrastream.com>
+# SPDX-License-Identifier: GPL-3.0-only OR LicenseRef-RudraStream-Commercial
+[build-system]
+requires = ["scikit-build-core>=0.11"]
+build-backend = "scikit_build_core.build"
+
+[project]
+name = "garudascope"
+dynamic = ["version"]
+description = "Video encoding complexity per frame and block, shot detection, SI/TI and HDR luminance"
+readme = "docs/python.md"
+license = "GPL-3.0-only OR LicenseRef-RudraStream-Commercial"
+license-files = ["LICENSE", "LICENSING.md"]
+authors = [{ name = "RudraStream" }]
+maintainers = [{ name = "Vijayakumar Balakrishnan", email = "vijayakumar@rudrastream.com" }]
+requires-python = ">=3.9"
+dependencies = ["numpy>=1.21"]
+keywords = ["video", "encoding", "complexity", "shot detection", "streaming"]
+classifiers = [
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "Operating System :: MacOS",
+    "Operating System :: Microsoft :: Windows",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Topic :: Multimedia :: Video",
+]
+
+[project.optional-dependencies]
+ffmpeg = ["imageio-ffmpeg"]
+pandas = ["pandas"]
+test = ["pytest"]
+
+[project.urls]
+Homepage = "https://rudrastream.com"
+Documentation = "https://github.com/rudrastream/GarudaScope/blob/main/docs/python.md"
+Source = "https://github.com/rudrastream/GarudaScope"
+Issues = "https://github.com/rudrastream/GarudaScope/issues"
+Changelog = "https://github.com/rudrastream/GarudaScope/blob/main/CHANGELOG.md"
+
+[tool.scikit-build]
+minimum-version = "0.11"
+wheel.packages = ["python/garudascope"]
+# The library is called through ctypes, so one wheel serves every Python version.
+wheel.py-api = "py3"
+install.components = ["python"]
+build.targets = ["garudascope"]
+sdist.include = ["CMakeLists.txt", "cmake", "include", "src"]
+sdist.exclude = ["/.github", "/cli", "/docs/*", "!/docs/python.md", "/examples", "/ffmpeg", "/tests", "/tools", "/assets"]
+
+[tool.scikit-build.cmake.define]
+BUILD_SHARED_LIBS = "ON"
+GSCOPE_BUILD_CLI = "OFF"
+GSCOPE_BUILD_TESTS = "OFF"
+
+[tool.scikit-build.metadata.version]
+provider = "scikit_build_core.metadata.regex"
+input = "include/garudascope/garudascope.h"
+regex = '''(?sx)
+\#define\ GSCOPE_VERSION_MAJOR\ (?P<major>\d+).*?
+\#define\ GSCOPE_VERSION_MINOR\ (?P<minor>\d+).*?
+\#define\ GSCOPE_VERSION_PATCH\ (?P<patch>\d+)'''
+result = "{major}.{minor}.{patch}"
+
+[tool.cibuildwheel]
+build = "cp312-*" # any version gives the same wheel
+skip = "*-musllinux_* *-win32 *-manylinux_i686"
+test-extras = ["test"]
+test-command = "pytest {project}/python/tests"
+
+[tool.cibuildwheel.macos]
+# One wheel for Apple silicon and Intel, built on Apple silicon; Intel runners are scarce.
+archs = ["universal2"]
+
+[tool.pytest.ini_options]
+testpaths = ["python/tests"]
+
+[tool.ruff]
+line-length = 120
+lint.select = ["B", "E", "F", "I", "UP"]
+lint.ignore = ["B905"] # zip(strict=) needs Python 3.10

@@ -1,0 +1,11 @@
+prefix=@CMAKE_INSTALL_PREFIX@
+libdir=@GSCOPE_PC_LIBDIR@
+includedir=@GSCOPE_PC_INCLUDEDIR@
+
+Name: GarudaScope
+Description: Video encoding complexity analysis
+URL: https://rudrastream.com
+Version: @PROJECT_VERSION@
+Libs: -L${libdir} -lgarudascope
+Libs.private: @GSCOPE_PC_PRIVATE@
+Cflags: -I${includedir}@GSCOPE_PC_DEFINES@

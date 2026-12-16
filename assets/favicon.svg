@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="GarudaScope">
+<!-- GarudaScope logo. Copyright (C) 2026 RudraStream. See assets/README.md. -->
+  <rect width="256" height="256" rx="52" fill="#14213d"/>
+  <rect x="10" y="42" width="28" height="74" rx="14" fill="#e4572e"/>
+  <rect x="218" y="42" width="28" height="74" rx="14" fill="#e4572e"/>
+  <rect x="47" y="74" width="28" height="94" rx="14" fill="#f59a23"/>
+  <rect x="181" y="74" width="28" height="94" rx="14" fill="#f59a23"/>
+  <circle cx="128" cy="110" r="27" fill="none" stroke="#f4f6fb" stroke-width="20"/><path d="M128 158 152 186 128 226 104 186Z" fill="#f4f6fb"/>
+</svg>
