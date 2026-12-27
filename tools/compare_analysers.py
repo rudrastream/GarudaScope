@@ -169,15 +169,14 @@ def get_vca():
 def get_garudascope(a):
     if a.garudascope:
         return Path(a.garudascope)
-    for base in (HERE, HERE.parent, Path.home() / "Downloads"):
-        for source in (base / "garudaVCA", base / "GarudaScope"):
-            if source.is_dir():
-                found = find_binary(source / "build", "garudascope")
-                if not found:
-                    log("Building GarudaScope")
-                    cmake_build(source, TOOLS / "GarudaScope-build", "-DGSCOPE_BUILD_TESTS=OFF")
-                    found = find_binary(TOOLS / "GarudaScope-build", "garudascope")
-                return found
+    for source in (HERE.parent, HERE / "GarudaScope", HERE.parent / "GarudaScope", Path.home() / "Downloads" / "GarudaScope"):
+        if (source / "CMakeLists.txt").is_file() and (source / "include" / "garudascope").is_dir():
+            found = find_binary(source / "build", "garudascope")
+            if not found:
+                log("Building GarudaScope")
+                cmake_build(source, TOOLS / "GarudaScope-build", "-DGSCOPE_BUILD_TESTS=OFF")
+                found = find_binary(TOOLS / "GarudaScope-build", "garudascope")
+            return found
     raise Failed("GarudaScope was not found. Name its program with --garudascope.")
 
 

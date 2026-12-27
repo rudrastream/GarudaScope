@@ -17,7 +17,7 @@ like, name you in the release notes.
 | Version | Security fixes |
 |---|---|
 | 1.0.x | Yes |
-| Before 1.0 (GarudaVCA) | No |
+| Before 1.0 | No |
 
 ## What counts
 
